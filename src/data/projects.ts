@@ -73,6 +73,36 @@ export const projects: Project[] = [
     snapshotsObjectFit: "contain",
   },
   {
+    slug: "libstat",
+    title: "libstat",
+    tagline: "Find it. Open it. Prove it.",
+    status: "in-progress",
+    repositoryPhase: "working",
+    period: "Ongoing",
+    role: "Product · engineering",
+    description:
+      "libstat (libstat.vercel.app) — a unified discovery and management platform for library e-resources. Patrons search across every database and ebook from one interface and jump in with single sign-on (ProQuest, EBSCO, OverDrive, JSTOR, Gale, ScienceDirect), while cross-platform analytics track searches, access launches, and dead links so librarians can prove value at budget-renewal time. Aimed at libraries underserved by the major vendors.",
+    links: [{ label: "Website", href: "https://libstat.vercel.app" }],
+    coverImage: "/projects/libstat-icon.svg",
+    snapshots: ["/projects/libstat-icon.svg"],
+    snapshotsObjectFit: "contain",
+  },
+  {
+    slug: "jta-prime",
+    title: "JTA Prime",
+    tagline: "From pre-alert to billing, one container view",
+    status: "in-progress",
+    repositoryPhase: "working",
+    period: "Client build",
+    role: "Product · engineering",
+    description:
+      "JTA Prime (jta-prime.vercel.app) — a container operations platform that manages the full lifecycle of a shipping container, from forwarder pre-alert through final billing. It tracks containers across 16 lifecycle stages, coordinates company-owned and third-party hauler fleets, and brings pre-alerts, tracking, fleet logistics, billing automation, reporting, and master data into one container view — with audit logging on every status update. Built for 3PL and freight operations teams.",
+    links: [{ label: "Website", href: "https://jta-prime.vercel.app" }],
+    coverImage: "/projects/jta-prime-icon.svg",
+    snapshots: ["/projects/jta-prime-icon.svg"],
+    snapshotsObjectFit: "contain",
+  },
+  {
     slug: "wishtherewas",
     title: "Wish There Was",
     tagline:
