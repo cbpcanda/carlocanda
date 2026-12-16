@@ -5,7 +5,7 @@ export const site = {
   /** Bold hook under the title row */
   hook: {
     lead: "I build tiny apps between diaper changes.",
-    sub: "ECE turned software builder. One acquisition as CTO, one Slush Top 50 as founder.",
+    sub: "ECE turned software builder.",
   },
   tagline:
     "I build tiny apps between diaper changes. ECE turned software builder from Davao, Philippines.",
