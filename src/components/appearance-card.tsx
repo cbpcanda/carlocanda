@@ -9,7 +9,7 @@ export interface AppearanceCardProps {
 export function AppearanceCard({ event }: AppearanceCardProps) {
   const external = event.link?.href;
   const className =
-    "group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700";
+    "group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white transition hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-zinc-300 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700";
 
   const body = (
     <>

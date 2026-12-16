@@ -40,15 +40,18 @@ export default function Home() {
       (e) =>
         e.kind === "highlight" || e.kind === "press" || e.kind === "feature",
     )
+    // Milestones (Slush, the Takle acquisition) first, then press/features.
+    .sort((a, b) => Number(b.kind === "highlight") - Number(a.kind === "highlight"))
     .slice(0, 4);
-  const talks = events.filter((e) => e.speaker);
+  const talks = events.filter((e) => e.speaker && e.joined);
   const recentTalks = talks.slice(0, 3);
 
-  const builtCount = projects.filter(
-    (p) => p.repositoryPhase !== "upcoming",
+  const shippedCount = projects.filter(
+    (p) => p.status === "live" || p.status === "acquired",
   ).length;
   const acquiredCount = projects.filter((p) => p.status === "acquired").length;
-  const linkedIn = site.social[0];
+  const linkedIn =
+    site.social.find((s) => s.label === "LinkedIn") ?? site.social[0];
 
   return (
     <main className="flex-1">
@@ -79,9 +82,9 @@ export default function Home() {
 
           <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
-              {builtCount}
+              {shippedCount}
             </strong>{" "}
-            products built ·{" "}
+            products shipped ·{" "}
             <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
               {acquiredCount}
             </strong>{" "}
@@ -166,6 +169,7 @@ export default function Home() {
                 </h2>
                 <Link
                   href="/features"
+                  aria-label="All highlights"
                   className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
                 >
                   All →
@@ -213,6 +217,7 @@ export default function Home() {
                 </h2>
                 <Link
                   href="/features"
+                  aria-label="All talks"
                   className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
                 >
                   All →
