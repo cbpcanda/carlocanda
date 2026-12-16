@@ -4,7 +4,6 @@ import { site } from "@/data/site";
 const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/features", label: "Features" },
-  { href: "/blog", label: "Writing" },
 ] as const;
 
 export function SiteHeader() {

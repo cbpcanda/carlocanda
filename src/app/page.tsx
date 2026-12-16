@@ -72,12 +72,11 @@ export default function Home() {
           <h1 className="font-display mt-6 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
             {site.name}
           </h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            {site.location} · {site.title}
-          </p>
-
-          <p className="mt-5 text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
+          <p className="mt-3 text-lg font-medium leading-snug text-zinc-900 dark:text-zinc-100">
             {site.hook.lead}
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+            {site.hook.sub}
           </p>
 
           <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
@@ -96,16 +95,16 @@ export default function Home() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`mailto:${site.contact.email}`} className={primaryButton}>
-              Work with me
-            </a>
             <a
               href={linkedIn.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={secondaryButton}
+              className={primaryButton}
             >
-              {linkedIn.label}
+              Follow on LinkedIn
+            </a>
+            <a href={`mailto:${site.contact.email}`} className={secondaryButton}>
+              Email me
             </a>
           </div>
 
@@ -241,32 +240,26 @@ export default function Home() {
               id="cta-heading"
               className="font-display text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50"
             >
-              Got an idea that needs software?
+              Building something too?
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              I build it end to end — from internal tools to customer-facing
-              products.
+              I post what I&apos;m shipping on LinkedIn. Always up for trading
+              notes with other builders.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a
-                href={`mailto:${site.contact.email}`}
-                className={primaryButton}
-              >
-                Email me
-              </a>
-              <a
-                href={site.company.href}
+                href={linkedIn.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={secondaryButton}
+                className={primaryButton}
               >
-                {site.company.label}
+                Follow on LinkedIn
               </a>
               <a
-                href={`tel:${site.contact.phoneTel}`}
-                className="rounded text-sm font-medium text-teal-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-400"
+                href={`mailto:${site.contact.email}`}
+                className={secondaryButton}
               >
-                or call {site.contact.phoneLabel}
+                Email me
               </a>
             </div>
           </section>

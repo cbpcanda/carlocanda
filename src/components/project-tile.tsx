@@ -42,7 +42,13 @@ export function ProjectTile({ project }: ProjectTileProps) {
           {project.title}
         </h3>
         <div className="shrink-0 pt-1.5">
-          <StatusBadge status={project.status} />
+          {project.repositoryPhase === "upcoming" ? (
+            <span className="inline-flex items-center rounded-full bg-zinc-500/15 px-2.5 py-0.5 text-xs font-medium text-zinc-700 ring-1 ring-inset ring-zinc-500/20 dark:text-zinc-300">
+              Soon
+            </span>
+          ) : (
+            <StatusBadge status={project.status} />
+          )}
         </div>
       </div>
       <p className="mt-3 line-clamp-2 text-sm leading-snug text-zinc-600 dark:text-zinc-400">
