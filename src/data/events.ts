@@ -7,6 +7,24 @@ import type { FeaturedEvent } from "@/types/event";
  */
 export const featuredEvents: FeaturedEvent[] = [
   {
+    slug: "founders-conference-davao-startup-week-2026",
+    title: "Founders Conference — Davao Startup Week 2026",
+    host: "Brickroad Studios · UX Davao · LPU Davao",
+    dateLabel: "Nov 2026",
+    dateSort: "2026-11-18",
+    location: "LPU Davao, Davao City, Philippines",
+    speaker: true,
+    invited: true,
+    joined: true,
+    image: "/features/founders-conference-davao-startup-week-2026.jpg",
+    notes:
+      "Day 2 speaker as founder of Aloratech and BidBird, sharing founder stories on launching and scaling a business.",
+    link: {
+      label: "Post",
+      href: "https://www.facebook.com/share/p/1AG8t2tQRh/",
+    },
+  },
+  {
     slug: "teks-slush-100-top-50-2025",
     title: "Teks — Slush 100 Top 50",
     host: "Daniel Sendt · Slush 100",
