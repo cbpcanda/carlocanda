@@ -157,10 +157,31 @@ export default function Home() {
 
         {/* Content */}
         <div className="mt-14 min-w-0 lg:mt-0">
+          <section aria-labelledby="projects-heading">
+            <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+              <h2
+                id="projects-heading"
+                className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
+              >
+                Projects
+              </h2>
+              <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                {projects.length}
+              </span>
+            </div>
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {sortedProjects.map((p) => (
+                <li key={p.slug}>
+                  <ProjectTile project={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+
           {highlights.length > 0 ? (
             <section
               aria-labelledby="highlights-heading"
-              className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
+              className="mt-14 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
             >
               <div className="flex items-baseline justify-between gap-4">
                 <h2
@@ -186,27 +207,6 @@ export default function Home() {
               </ul>
             </section>
           ) : null}
-
-          <section aria-labelledby="projects-heading" className="mt-14">
-            <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-              <h2
-                id="projects-heading"
-                className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-              >
-                Projects
-              </h2>
-              <span className="text-sm text-zinc-500 dark:text-zinc-400">
-                {projects.length}
-              </span>
-            </div>
-            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {sortedProjects.map((p) => (
-                <li key={p.slug}>
-                  <ProjectTile project={p} />
-                </li>
-              ))}
-            </ul>
-          </section>
 
           {recentTalks.length > 0 ? (
             <section aria-labelledby="talks-heading" className="mt-14">
