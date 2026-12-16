@@ -178,6 +178,33 @@ export default function Home() {
             </ul>
           </section>
 
+          {recentTalks.length > 0 ? (
+            <section aria-labelledby="talks-heading" className="mt-14">
+              <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+                <h2
+                  id="talks-heading"
+                  className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
+                >
+                  Talks
+                </h2>
+                <Link
+                  href="/features"
+                  aria-label="All talks"
+                  className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
+                >
+                  All →
+                </Link>
+              </div>
+              <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {recentTalks.map((e) => (
+                  <li key={e.slug}>
+                    <AppearanceCard event={e} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           {highlights.length > 0 ? (
             <section
               aria-labelledby="highlights-heading"
@@ -202,33 +229,6 @@ export default function Home() {
                 {highlights.map((e) => (
                   <li key={e.slug}>
                     <HighlightTile event={e} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          {recentTalks.length > 0 ? (
-            <section aria-labelledby="talks-heading" className="mt-14">
-              <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
-                <h2
-                  id="talks-heading"
-                  className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-                >
-                  Talks
-                </h2>
-                <Link
-                  href="/features"
-                  aria-label="All talks"
-                  className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
-                >
-                  All →
-                </Link>
-              </div>
-              <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {recentTalks.map((e) => (
-                  <li key={e.slug}>
-                    <AppearanceCard event={e} />
                   </li>
                 ))}
               </ul>
