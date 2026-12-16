@@ -1,16 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { site } from "@/data/site";
 
 const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/features", label: "Features" },
-  { href: "/blog", label: "Writing" },
 ] as const;
 
 export function SiteHeader() {
+  // The homepage sidebar already carries the nav; keep the bar for inner pages.
+  const pathname = usePathname();
+  if (pathname === "/") return null;
+
   return (
     <header className="border-b border-zinc-200/80 bg-white/90 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/90">
-      <div className="mx-auto flex h-12 max-w-lg items-center justify-between gap-4 px-5 sm:px-6">
+      <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-4 px-5 sm:px-6">
         <Link
           href="/"
           className="font-display text-sm font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
