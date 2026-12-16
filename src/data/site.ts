@@ -4,11 +4,11 @@ export const site = {
   location: "Davao, Philippines",
   /** Bold hook under the title row */
   hook: {
-    lead: "First-time dad and ECE turned software builder.",
-    sub: "Shipping my own products from Davao, Philippines, and sharing what I learn along the way.",
+    lead: "I build tiny apps between diaper changes.",
+    sub: "ECE turned software builder. One acquisition as CTO, one Slush Top 50 as founder.",
   },
   tagline:
-    "First-time dad and ECE turned software builder, shipping products from Davao, Philippines.",
+    "I build tiny apps between diaper changes. ECE turned software builder from Davao, Philippines.",
   bio: [
     "My foundation is electronics engineering, but day to day I create software solutions for startups and established teams: from internal tools and operations platforms to customer-facing products. I care about clear requirements, maintainable delivery, and outcomes that hold up after launch.",
     "This site is my project repository — work I’m doing now, what I plan to take on next, and what I’ve already shipped — plus a Features section for events I’ve been invited to and joined.",

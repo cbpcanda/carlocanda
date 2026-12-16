@@ -69,17 +69,20 @@ export default function Home() {
             />
           </div>
 
-          <h1 className="font-display mt-6 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+          <h1 className="font-display mt-6 text-4xl font-bold tracking-tight text-zinc-950 lg:text-[40px] dark:text-zinc-50">
             {site.name}
           </h1>
-          <p className="mt-3 text-lg font-medium leading-snug text-zinc-900 dark:text-zinc-100">
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            {site.location}
+          </p>
+          <p className="font-display mt-5 text-xl font-semibold leading-snug text-zinc-950 lg:text-[22px] dark:text-zinc-50">
             {site.hook.lead}
           </p>
           <p className="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
             {site.hook.sub}
           </p>
 
-          <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p className="mt-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
             <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
               {shippedCount}
             </strong>{" "}
@@ -162,7 +165,7 @@ export default function Home() {
               <div className="flex items-baseline justify-between gap-4">
                 <h2
                   id="highlights-heading"
-                  className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+                  className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
                 >
                   Highlights
                 </h2>
@@ -188,7 +191,7 @@ export default function Home() {
             <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
               <h2
                 id="projects-heading"
-                className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+                className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
               >
                 Projects
               </h2>
@@ -210,7 +213,7 @@ export default function Home() {
               <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
                 <h2
                   id="talks-heading"
-                  className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+                  className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
                 >
                   Talks
                 </h2>
@@ -238,7 +241,7 @@ export default function Home() {
           >
             <h2
               id="cta-heading"
-              className="font-display text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50"
+              className="font-display text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50"
             >
               Building something too?
             </h2>

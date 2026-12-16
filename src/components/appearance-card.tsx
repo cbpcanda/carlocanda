@@ -29,7 +29,7 @@ export function AppearanceCard({ event }: AppearanceCardProps) {
           {event.dateLabel}
           {event.location ? ` · ${event.location}` : ""}
         </p>
-        <p className="font-display mt-1.5 line-clamp-2 text-sm font-semibold leading-snug text-zinc-950 group-hover:text-teal-700 dark:text-zinc-50 dark:group-hover:text-teal-400">
+        <p className="font-display mt-1.5 line-clamp-2 text-sm font-medium leading-snug text-zinc-950 group-hover:text-teal-700 dark:text-zinc-50 dark:group-hover:text-teal-400">
           {event.title}
         </p>
       </div>

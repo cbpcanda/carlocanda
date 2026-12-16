@@ -9,7 +9,7 @@ export function HighlightTile({ event }: HighlightTileProps) {
   const body = (
     <>
       <EventParticipationBadges event={event} />
-      <p className="font-display mt-3 line-clamp-2 text-sm font-semibold leading-snug text-zinc-950 group-hover:text-teal-700 dark:text-zinc-50 dark:group-hover:text-teal-400">
+      <p className="font-display mt-3 line-clamp-2 text-sm font-medium leading-snug text-zinc-950 group-hover:text-teal-700 dark:text-zinc-50 dark:group-hover:text-teal-400">
         {event.title}
       </p>
       <p className="mt-auto pt-3 text-xs text-zinc-500 dark:text-zinc-400">
