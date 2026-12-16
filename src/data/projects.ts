@@ -18,28 +18,19 @@ export const projects: Project[] = [
     snapshotsObjectFit: "contain",
   },
   {
-    slug: "teks",
-    title: "Teks",
-    tagline: "AI Trust Layer — evolved from SMS access to any AI model",
+    slug: "notebook",
+    title: "Notebook",
+    tagline: "Internal CRM and project management for a design-and-build studio",
     status: "live",
     repositoryPhase: "working",
-    period: "Personal project",
-    role: "Founder · CTO",
+    isClientWork: true,
+    period: "Client build",
+    role: "Custom software",
     description:
-      "Teks is an AI Trust Layer, evolved from SMS-based tech that let anyone reach any AI model and get answers by text.",
-    links: [
-      { label: "Website", href: "https://sendteks.com/" },
-      {
-        label: "Company",
-        href: "https://www.linkedin.com/company/tekssmstoai",
-      },
-      {
-        label: "Press — tech.eu",
-        href: "https://tech.eu/2025/02/14/startup-teks-aims-to-service-the-3-45b-people-lacking-mobile-internet-access-globally/",
-      },
-    ],
-    coverImage: "/projects/teks-app-icon.png",
-    snapshots: ["/projects/teks-app-icon.png"],
+      "Notebook (notebook.pencilstudio.ph) — an internal CRM and project management app built for Pencil Studio, a design-and-build firm for homes and condo fit-outs.",
+    links: [{ label: "Website", href: "https://notebook.pencilstudio.ph/" }],
+    coverImage: "/projects/notebook-icon.svg",
+    snapshots: ["/projects/notebook-icon.svg"],
     snapshotsObjectFit: "contain",
   },
   {
@@ -48,6 +39,7 @@ export const projects: Project[] = [
     tagline: "Internal operating system for a local logistics company",
     status: "live",
     repositoryPhase: "working",
+    isClientWork: true,
     period: "Client build",
     role: "Custom software",
     description:
@@ -61,7 +53,7 @@ export const projects: Project[] = [
     slug: "parqpay",
     title: "ParqPay",
     tagline: "Pay for your spot from your phone",
-    status: "in-progress",
+    status: "paused",
     repositoryPhase: "upcoming",
     period: "Ongoing",
     role: "Product · engineering",
@@ -76,7 +68,7 @@ export const projects: Project[] = [
     slug: "libstat",
     title: "libstat",
     tagline: "Find it. Open it. Prove it.",
-    status: "in-progress",
+    status: "paused",
     repositoryPhase: "working",
     period: "Ongoing",
     role: "Product · engineering",
@@ -93,6 +85,7 @@ export const projects: Project[] = [
     tagline: "From pre-alert to billing, one container view",
     status: "in-progress",
     repositoryPhase: "working",
+    isClientWork: true,
     period: "Client build",
     role: "Product · engineering",
     description:
@@ -107,7 +100,7 @@ export const projects: Project[] = [
     title: "Wish There Was",
     tagline:
       "A repository of real problems — where people wish a solution already existed",
-    status: "in-progress",
+    status: "paused",
     repositoryPhase: "upcoming",
     period: "Early",
     role: "Product · concept",
@@ -116,6 +109,30 @@ export const projects: Project[] = [
     links: [],
     coverImage: "/projects/wishtherewas-icon.svg",
     snapshots: ["/projects/wishtherewas-icon.svg"],
+    snapshotsObjectFit: "contain",
+  },
+  {
+    slug: "teks",
+    title: "Teks",
+    tagline: "AI Trust Layer — evolved from SMS access to any AI model",
+    status: "archived",
+    repositoryPhase: "worked",
+    period: "Personal project",
+    role: "Founder · CTO",
+    description:
+      "Teks is an AI Trust Layer, evolved from SMS-based tech that let anyone reach any AI model and get answers by text.",
+    links: [
+      {
+        label: "Company",
+        href: "https://www.linkedin.com/company/tekssmstoai",
+      },
+      {
+        label: "Press — tech.eu",
+        href: "https://tech.eu/2025/02/14/startup-teks-aims-to-service-the-3-45b-people-lacking-mobile-internet-access-globally/",
+      },
+    ],
+    coverImage: "/projects/teks-app-icon.png",
+    snapshots: ["/projects/teks-app-icon.png"],
     snapshotsObjectFit: "contain",
   },
   {

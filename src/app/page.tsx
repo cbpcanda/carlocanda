@@ -20,8 +20,18 @@ const phaseRank: Record<Project["repositoryPhase"], number> = {
   worked: 2,
 };
 
+const statusRank: Record<Project["status"], number> = {
+  live: 0,
+  "in-progress": 1,
+  acquired: 2,
+  paused: 3,
+  archived: 4,
+};
+
 const sortedProjects = [...projects].sort(
-  (a, b) => phaseRank[a.repositoryPhase] - phaseRank[b.repositoryPhase],
+  (a, b) =>
+    phaseRank[a.repositoryPhase] - phaseRank[b.repositoryPhase] ||
+    statusRank[a.status] - statusRank[b.status],
 );
 
 const primaryButton =
