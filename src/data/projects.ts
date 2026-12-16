@@ -12,7 +12,7 @@ export const projects: Project[] = [
     role: "Product · engineering",
     description:
       "A SaaS platform for contractors and suppliers in the Philippines to discover and manage government bidding opportunities, primarily sourced from PhilGEPS. Users can filter by category, budget, and location, get alerts for new bids, and track a bidding pipeline. The aim is to cut manual work, improve win rates, and streamline the full process — with room to grow into analytics, collaboration, and richer notifications.",
-    links: [],
+    links: [{ label: "Website", href: "https://bidbird.io/" }],
     coverImage: "/projects/bidbird-app-icon.png",
     snapshots: ["/projects/bidbird-app-icon.png"],
     snapshotsObjectFit: "contain",
