@@ -30,4 +30,6 @@ export type Project = {
   snapshots: string[];
   /** Gallery fit: `contain` suits square app icons; default `cover` for screenshots. */
   snapshotsObjectFit?: "cover" | "contain";
+  /** Commissioned work for a client (shows a "Client" tag). */
+  isClientWork?: boolean;
 };
