@@ -16,8 +16,7 @@ export const featuredEvents: FeaturedEvent[] = [
     kind: "highlight",
     invited: false,
     joined: false,
-    image:
-      "https://media.licdn.com/dms/image/v2/D4E22AQFQ97guO_y7Xw/feedshare-shrink_2048_1536/B4EZl1iys0IIAw-/0/1758613682299?e=2147483647&v=beta&t=g7QmI-ZMmzOVSR8sbUFSO5ulr94R5BHLX6kUmrZ1EHo",
+    image: "/features/teks-slush-100-top-50-2025.png",
     notes:
       "Teks selected as one of the Top 50 companies in the Slush 100 competition — making AI observable and controllable for security and EU AI Act compliance.",
     link: {
@@ -54,8 +53,7 @@ export const featuredEvents: FeaturedEvent[] = [
     kind: "feature",
     invited: false,
     joined: false,
-    image:
-      "https://media.licdn.com/dms/image/v2/D4D22AQFn4jKiSITLtQ/feedshare-shrink_800/feedshare-shrink_800/0/1732698210117?e=2147483647&v=beta&t=AWf9BcH1HS92cUyBvd7vl6nkerEXC52aiHUV5gm05jY",
+    image: "/features/european-founders-sendteks-remote-ai-2024.jpg",
     notes:
       "Thank-you post resharing coverage of founders building AI and chatbots for underserved communities, including Teks in the Southern Philippines.",
     link: {
@@ -112,8 +110,7 @@ export const featuredEvents: FeaturedEvent[] = [
     speaker: true,
     invited: true,
     joined: true,
-    image:
-      "https://media.licdn.com/dms/image/v2/D5622AQFxG7YAwpwTjg/feedshare-shrink_2048_1536/feedshare-shrink_2048_1536/0/1725975188594?e=2147483647&v=beta&t=34NxPZnDAWaRbDSTTSLrzvBSnhAYQY3W30svhfFiUC0",
+    image: "/features/nocode-ph-lean-coffee-davao-2024.png",
     notes:
       "Short talk alongside Brylle Barriga; community lean coffee on no-code and startups.",
     link: {
@@ -131,8 +128,7 @@ export const featuredEvents: FeaturedEvent[] = [
     speaker: true,
     invited: true,
     joined: true,
-    image:
-      "https://media.licdn.com/dms/image/v2/D5622AQF1_byMMCIGNw/feedshare-shrink_800/feedshare-shrink_800/0/1711370650281?e=2147483647&v=beta&t=-JoaGKVA-gWzsYsMg1_BznPW0wimcPWxaN0PIsUEq-Q",
+    image: "/features/bayanihan-founders-circle-validation-2024.jpg",
     notes:
       "Founder speaker on product–market fit, MVP, and refining the business hypothesis alongside the community.",
     link: {
@@ -149,8 +145,7 @@ export const featuredEvents: FeaturedEvent[] = [
     kind: "highlight",
     invited: false,
     joined: false,
-    image:
-      "https://media.licdn.com/dms/image/v2/D5622AQFXHb0rrJU5bA/feedshare-shrink_2048_1536/feedshare-shrink_2048_1536/0/1712214729420?e=2147483647&v=beta&t=FG1lEcuYZUliM1v-W3LGZhrNnqUwaFeBRSEHzRKZB1A",
+    image: "/features/takle-io-acquired-2024.png",
     notes:
       "Announcement of Takle’s acquisition after building a two-sided UGC marketplace — gratitude to the team and community, and the next chapter under Ed Garay’s leadership.",
     link: {
@@ -168,8 +163,7 @@ export const featuredEvents: FeaturedEvent[] = [
     speaker: true,
     invited: true,
     joined: true,
-    image:
-      "https://media.licdn.com/dms/image/v2/D5622AQEv48D7H1MA5Q/feedshare-shrink_2048_1536/feedshare-shrink_2048_1536/0/1700550769547?e=2147483647&v=beta&t=uPvjoX56J0pkjx6f41VQW9pEIwHfbJZ3jsTsK5tl1cc",
+    image: "/features/hiheiritpamore-tbi-training-of-trainers-2023.png",
     notes:
       "Session on startup development: no-code tools for MVPs, rapid prototyping, and validation (Bubble, WeWeb, Xano).",
     link: {
@@ -206,8 +200,7 @@ export const featuredEvents: FeaturedEvent[] = [
     speaker: true,
     invited: true,
     joined: true,
-    image:
-      "https://media.licdn.com/dms/image/v2/D5622AQHklE_OPsIB6g/feedshare-shrink_800/feedshare-shrink_800/0/1694772072206?e=2147483647&v=beta&t=NBbY2JnatP8zBhoLiqZ91OoISAPBBuSPv65_dKNSV2o",
+    image: "/features/codeless-innovations-davao-startup-week-2023.jpg",
     notes:
       "Speaker at the pre-event on how Bubble is changing web development, with students, founders, and professionals.",
     link: {

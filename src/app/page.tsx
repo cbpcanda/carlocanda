@@ -157,37 +157,7 @@ export default function Home() {
 
         {/* Content */}
         <div className="mt-14 min-w-0 lg:mt-0">
-          {highlights.length > 0 ? (
-            <section
-              aria-labelledby="highlights-heading"
-              className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
-            >
-              <div className="flex items-baseline justify-between gap-4">
-                <h2
-                  id="highlights-heading"
-                  className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
-                >
-                  Highlights
-                </h2>
-                <Link
-                  href="/features"
-                  aria-label="All highlights"
-                  className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
-                >
-                  All →
-                </Link>
-              </div>
-              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {highlights.map((e) => (
-                  <li key={e.slug}>
-                    <HighlightTile event={e} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
-
-          <section aria-labelledby="projects-heading" className="mt-14">
+          <section aria-labelledby="projects-heading">
             <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
               <h2
                 id="projects-heading"
@@ -229,6 +199,36 @@ export default function Home() {
                 {recentTalks.map((e) => (
                   <li key={e.slug}>
                     <AppearanceCard event={e} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {highlights.length > 0 ? (
+            <section
+              aria-labelledby="highlights-heading"
+              className="mt-14 rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <h2
+                  id="highlights-heading"
+                  className="font-display text-lg font-semibold tracking-tight text-zinc-950 dark:text-zinc-50"
+                >
+                  Highlights
+                </h2>
+                <Link
+                  href="/features"
+                  aria-label="All highlights"
+                  className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
+                >
+                  All →
+                </Link>
+              </div>
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {highlights.map((e) => (
+                  <li key={e.slug}>
+                    <HighlightTile event={e} />
                   </li>
                 ))}
               </ul>
