@@ -72,9 +72,6 @@ export default function Home() {
           <h1 className="font-display mt-6 text-4xl font-bold tracking-tight text-zinc-950 lg:text-[40px] dark:text-zinc-50">
             {site.name}
           </h1>
-          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-            {site.location}
-          </p>
           <p className="font-display mt-5 text-xl font-semibold leading-snug text-zinc-950 lg:text-[22px] dark:text-zinc-50">
             {site.hook.lead}
           </p>
@@ -151,6 +148,9 @@ export default function Home() {
               >
                 <GlobeIcon />
               </a>
+            </li>
+            <li className="ml-2 text-sm text-zinc-500 dark:text-zinc-400">
+              <span aria-hidden="true">🇵🇭</span> {site.location}
             </li>
           </ul>
         </aside>
