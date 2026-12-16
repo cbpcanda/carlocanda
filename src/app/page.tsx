@@ -1,20 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { StatusBadge } from "@/components/status-badge";
+import { AppearanceCard } from "@/components/appearance-card";
+import { HighlightTile } from "@/components/highlight-tile";
+import {
+  GlobeIcon,
+  LinkedInIcon,
+  MailIcon,
+  PhoneIcon,
+} from "@/components/icons";
+import { ProjectTile } from "@/components/project-tile";
 import { eventsSortedNewestFirst } from "@/data/events";
-import { site } from "@/data/site";
 import { projects } from "@/data/projects";
+import { site } from "@/data/site";
 import type { Project } from "@/types/project";
-
-function projectHref(p: Project): string {
-  const web = p.links.find((l) => l.label === "Website");
-  if (web) return web.href;
-  return `/projects/${p.slug}`;
-}
-
-function isExternal(p: Project): boolean {
-  return p.links.some((l) => l.label === "Website");
-}
 
 const phaseRank: Record<Project["repositoryPhase"], number> = {
   working: 0,
@@ -26,163 +24,116 @@ const sortedProjects = [...projects].sort(
   (a, b) => phaseRank[a.repositoryPhase] - phaseRank[b.repositoryPhase],
 );
 
+const primaryButton =
+  "inline-flex items-center justify-center rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 dark:focus-visible:ring-offset-zinc-950";
+
+const secondaryButton =
+  "inline-flex items-center justify-center rounded-full border border-zinc-300 bg-white px-5 py-2.5 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800 dark:focus-visible:ring-offset-zinc-950";
+
+const iconLink =
+  "inline-flex size-9 items-center justify-center rounded-full text-zinc-500 transition-colors hover:bg-zinc-200/60 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50";
+
 export default function Home() {
-  const previewEvents = eventsSortedNewestFirst().slice(0, 3);
+  const events = eventsSortedNewestFirst();
+  const highlights = events
+    .filter(
+      (e) =>
+        e.kind === "highlight" || e.kind === "press" || e.kind === "feature",
+    )
+    .slice(0, 4);
+  const talks = events.filter((e) => e.speaker);
+  const recentTalks = talks.slice(0, 3);
+
+  const builtCount = projects.filter(
+    (p) => p.repositoryPhase !== "upcoming",
+  ).length;
+  const acquiredCount = projects.filter((p) => p.status === "acquired").length;
+  const linkedIn = site.social[0];
 
   return (
     <main className="flex-1">
-      <div className="mx-auto max-w-lg px-5 pb-20 pt-12 sm:px-6 sm:pt-16">
-        {/* Profile */}
-        <div className="flex justify-center">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full shadow-lg ring-4 ring-white dark:ring-zinc-950">
+      <div className="mx-auto max-w-6xl px-5 pb-20 pt-10 sm:px-6 sm:pt-14 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-16">
+        {/* Sidebar */}
+        <aside className="lg:sticky lg:top-10 lg:self-start">
+          <div className="relative size-[88px] overflow-hidden rounded-full shadow-[0_0_0_4px_rgb(255_255_255),0_0_0_6px_rgb(45_212_191/0.35),0_10px_30px_-8px_rgb(20_184_166/0.45)] dark:shadow-[0_0_0_4px_rgb(9_9_11),0_0_0_6px_rgb(45_212_191/0.3),0_10px_30px_-8px_rgb(20_184_166/0.35)]">
             <Image
               src="/carlo-canda.png"
               alt={site.name}
-              width={96}
-              height={96}
+              width={88}
+              height={88}
               className="h-full w-full object-cover"
               priority
             />
           </div>
-        </div>
 
-        <h1 className="font-display mt-8 text-center text-3xl font-semibold tracking-tight text-zinc-950 sm:text-4xl dark:text-zinc-50">
-          {site.name}
-        </h1>
-        <p className="mt-1 text-center text-lg text-zinc-500 dark:text-zinc-400">
-          {site.location}
-        </p>
-        <p className="font-display mt-2 text-center text-sm font-medium text-zinc-600 dark:text-zinc-300">
-          {site.title}
-        </p>
+          <h1 className="font-display mt-6 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+            {site.name}
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            {site.location} · {site.title}
+          </p>
 
-        <p className="mt-8 text-center text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
-          <span className="font-semibold text-zinc-950 dark:text-zinc-50">
+          <p className="mt-5 text-base leading-relaxed text-zinc-800 dark:text-zinc-200">
             {site.hook.lead}
-          </span>
-        </p>
+          </p>
 
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-          <Link
-            href="/projects"
-            className="inline-flex w-full max-w-xs items-center justify-center rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 sm:w-auto dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200"
-          >
-            Browse all projects
-          </Link>
-          <a
-            href={site.social[0].href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full max-w-xs items-center justify-center rounded-full border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50 sm:w-auto dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
-          >
-            LinkedIn
-          </a>
-        </div>
+          <p className="mt-4 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
+              {builtCount}
+            </strong>{" "}
+            products built ·{" "}
+            <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
+              {acquiredCount}
+            </strong>{" "}
+            acquired ·{" "}
+            <strong className="font-semibold text-zinc-950 dark:text-zinc-50">
+              {talks.length}
+            </strong>{" "}
+            talks given
+          </p>
 
-        <ul className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-zinc-500 dark:text-zinc-400">
-          <li>
-            <Link href="/features" className="hover:text-zinc-950 dark:hover:text-zinc-50">
-              Features
-            </Link>
-          </li>
-          <li>
-            <Link href="/blog" className="hover:text-zinc-950 dark:hover:text-zinc-50">
-              Writing
-            </Link>
-          </li>
-          <li>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href={`mailto:${site.contact.email}`} className={primaryButton}>
+              Work with me
+            </a>
             <a
-              href={site.company.href}
+              href={linkedIn.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-zinc-950 dark:hover:text-zinc-50"
+              className={secondaryButton}
             >
-              {site.company.label}
+              {linkedIn.label}
             </a>
-          </li>
-        </ul>
+          </div>
 
-        {/* Product list — Indie Page style */}
-        <ul className="mt-14 space-y-0 divide-y divide-zinc-200 dark:divide-zinc-800">
-          {sortedProjects.map((p) => (
-            <li key={p.slug} className="py-5 first:pt-0">
-              <Link
-                href={projectHref(p)}
-                target={isExternal(p) ? "_blank" : undefined}
-                rel={isExternal(p) ? "noopener noreferrer" : undefined}
-                className="group flex gap-4"
+          <ul className="-ml-2 mt-5 flex items-center gap-1">
+            <li>
+              <a
+                href={linkedIn.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className={iconLink}
               >
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100 ring-1 ring-zinc-200/80 dark:bg-zinc-800 dark:ring-zinc-700">
-                  <Image
-                    src={p.coverImage}
-                    alt=""
-                    width={56}
-                    height={56}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-display font-semibold text-zinc-950 group-hover:text-teal-700 dark:text-zinc-50 dark:group-hover:text-teal-400">
-                      {p.title}
-                    </p>
-                    <StatusBadge status={p.status} />
-                  </div>
-                  <p className="mt-0.5 text-sm leading-snug text-zinc-600 dark:text-zinc-400">
-                    {p.tagline}
-                  </p>
-                </div>
-              </Link>
+                <LinkedInIcon />
+              </a>
             </li>
-          ))}
-        </ul>
-
-        {previewEvents.length > 0 ? (
-          <section className="mt-16 border-t border-zinc-200 pt-10 dark:border-zinc-800">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-display text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Appearances
-              </h2>
-              <Link
-                href="/features"
-                className="text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
-              >
-                All →
-              </Link>
-            </div>
-            <ul className="mt-4 space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
-              {previewEvents.map((e) => (
-                <li key={e.slug}>
-                  <span className="text-zinc-400 dark:text-zinc-500">
-                    {e.dateLabel}
-                    {e.location ? ` · ${e.location}` : ""} —{" "}
-                  </span>
-                  {e.title}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-
-        <section className="mt-16 border-t border-zinc-200 pt-10 dark:border-zinc-800">
-          <h2 className="font-display text-center text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-            Contact
-          </h2>
-          <ul className="mt-4 space-y-3 text-center text-sm">
             <li>
               <a
                 href={`mailto:${site.contact.email}`}
-                className="font-medium text-teal-800 underline-offset-4 hover:underline dark:text-teal-400"
+                aria-label={`Email ${site.contact.email}`}
+                className={iconLink}
               >
-                {site.contact.email}
+                <MailIcon />
               </a>
             </li>
             <li>
               <a
                 href={`tel:${site.contact.phoneTel}`}
-                className="font-medium text-teal-800 underline-offset-4 hover:underline dark:text-teal-400"
+                aria-label={`Call ${site.contact.phoneLabel}`}
+                className={iconLink}
               >
-                {site.contact.phoneLabel}
+                <PhoneIcon />
               </a>
             </li>
             <li>
@@ -190,21 +141,131 @@ export default function Home() {
                 href={site.company.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-teal-800 underline-offset-4 hover:underline dark:text-teal-400"
+                aria-label={site.company.label}
+                className={iconLink}
               >
-                {site.company.label}
+                <GlobeIcon />
               </a>
             </li>
           </ul>
-        </section>
+        </aside>
 
-        <p className="mt-16 text-center text-xs text-zinc-400 dark:text-zinc-500">
-          More on the{" "}
-          <Link href="/projects" className="underline underline-offset-2 hover:text-zinc-600 dark:hover:text-zinc-300">
-            projects
-          </Link>{" "}
-          page — status, snapshots, and links per build.
-        </p>
+        {/* Content */}
+        <div className="mt-14 min-w-0 lg:mt-0">
+          {highlights.length > 0 ? (
+            <section
+              aria-labelledby="highlights-heading"
+              className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6 dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <div className="flex items-baseline justify-between gap-4">
+                <h2
+                  id="highlights-heading"
+                  className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+                >
+                  Highlights
+                </h2>
+                <Link
+                  href="/features"
+                  className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
+                >
+                  All →
+                </Link>
+              </div>
+              <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {highlights.map((e) => (
+                  <li key={e.slug}>
+                    <HighlightTile event={e} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <section aria-labelledby="projects-heading" className="mt-14">
+            <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+              <h2
+                id="projects-heading"
+                className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+              >
+                Projects
+              </h2>
+              <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                {projects.length}
+              </span>
+            </div>
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {sortedProjects.map((p) => (
+                <li key={p.slug}>
+                  <ProjectTile project={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {recentTalks.length > 0 ? (
+            <section aria-labelledby="talks-heading" className="mt-14">
+              <div className="flex items-baseline justify-between gap-4 border-b border-zinc-200 pb-3 dark:border-zinc-800">
+                <h2
+                  id="talks-heading"
+                  className="font-display text-base font-semibold text-zinc-950 dark:text-zinc-50"
+                >
+                  Talks
+                </h2>
+                <Link
+                  href="/features"
+                  className="rounded text-sm text-zinc-500 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-zinc-400 dark:hover:text-zinc-50"
+                >
+                  All →
+                </Link>
+              </div>
+              <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {recentTalks.map((e) => (
+                  <li key={e.slug}>
+                    <AppearanceCard event={e} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          <section
+            aria-labelledby="cta-heading"
+            className="mt-14 rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 dark:border-zinc-800 dark:bg-zinc-900"
+          >
+            <h2
+              id="cta-heading"
+              className="font-display text-xl font-semibold tracking-tight text-zinc-950 sm:text-2xl dark:text-zinc-50"
+            >
+              Got an idea that needs software?
+            </h2>
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              I build it end to end — from internal tools to customer-facing
+              products.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${site.contact.email}`}
+                className={primaryButton}
+              >
+                Email me
+              </a>
+              <a
+                href={site.company.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={secondaryButton}
+              >
+                {site.company.label}
+              </a>
+              <a
+                href={`tel:${site.contact.phoneTel}`}
+                className="rounded text-sm font-medium text-teal-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 dark:text-teal-400"
+              >
+                or call {site.contact.phoneLabel}
+              </a>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
   );
