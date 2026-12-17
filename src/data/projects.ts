@@ -18,6 +18,25 @@ export const projects: Project[] = [
     snapshotsObjectFit: "contain",
   },
   {
+    slug: "stepling",
+    title: "Stepling",
+    tagline: "A pocket pet on your Garmin watch that grows from your real steps",
+    status: "live",
+    repositoryPhase: "working",
+    period: "Personal project",
+    role: "Product · engineering",
+    description:
+      "A tiny pixel pet that lives on your Garmin watch. Walk to hatch it, earn snacks from steps and playtime from active minutes, and raise it through 15 creatures whose evolution depends on how you care for it. Battle friends with an 8-letter code, set traps on walks to catch new creatures, and fill your Book. Works fully offline: no phone, no account, no data collected.",
+    links: [
+      {
+        label: "Website",
+        href: "https://apps.garmin.com/en-US/apps/e3912006-8b15-483f-8ed4-7bfff2a520a7",
+      },
+    ],
+    coverImage: "/projects/stepling-icon.png",
+    snapshots: ["/projects/stepling-banner.png"],
+  },
+  {
     slug: "notebook",
     title: "Notebook",
     tagline: "Internal CRM and project management for a design-and-build studio",
