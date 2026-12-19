@@ -20,6 +20,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/projects/stepling",
+        destination: "/projects/mochimon",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
