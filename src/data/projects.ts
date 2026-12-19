@@ -18,8 +18,8 @@ export const projects: Project[] = [
     snapshotsObjectFit: "contain",
   },
   {
-    slug: "stepling",
-    title: "Stepling",
+    slug: "mochimon",
+    title: "Mochimon",
     tagline: "A pocket pet on your Garmin watch that grows from your real steps",
     status: "live",
     repositoryPhase: "working",
@@ -33,8 +33,8 @@ export const projects: Project[] = [
         href: "https://apps.garmin.com/en-US/apps/e3912006-8b15-483f-8ed4-7bfff2a520a7",
       },
     ],
-    coverImage: "/projects/stepling-icon.png",
-    snapshots: ["/projects/stepling-banner.png"],
+    coverImage: "/projects/mochimon-icon.png",
+    snapshots: ["/projects/mochimon-banner.png"],
   },
   {
     slug: "notebook",
